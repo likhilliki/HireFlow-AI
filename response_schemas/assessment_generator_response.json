@@ -1,0 +1,72 @@
+{
+  "agent_name": "Assessment Generator",
+  "agent_id": "69ec6dc224850989090a84fc",
+  "description": "Technical assessment creator that generates role-specific assessments including MCQs, coding challenges, and case studies",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "assessment_title": "string",
+    "role": "string",
+    "difficulty_level": "string",
+    "time_limit_minutes": "number",
+    "mcq_questions": [
+      {
+        "question": "string",
+        "options": [
+          "string"
+        ],
+        "correct_answer": "string",
+        "explanation": "string"
+      }
+    ],
+    "coding_challenges": [
+      {
+        "title": "string",
+        "description": "string",
+        "requirements": "string",
+        "expected_output": "string"
+      }
+    ],
+    "case_study": {
+      "scenario": "string",
+      "questions": [
+        "string"
+      ],
+      "evaluation_criteria": "string"
+    },
+    "total_marks": "number"
+  },
+  "example_response": {
+    "assessment_title": "sample string",
+    "role": "sample string",
+    "difficulty_level": "sample string",
+    "time_limit_minutes": 0,
+    "mcq_questions": [
+      {
+        "question": "sample string",
+        "options": [
+          "sample string"
+        ],
+        "correct_answer": "sample string",
+        "explanation": "sample string"
+      }
+    ],
+    "coding_challenges": [
+      {
+        "title": "sample string",
+        "description": "sample string",
+        "requirements": "sample string",
+        "expected_output": "sample string"
+      }
+    ],
+    "case_study": {
+      "scenario": "sample string",
+      "questions": [
+        "sample string"
+      ],
+      "evaluation_criteria": "sample string"
+    },
+    "total_marks": 0
+  }
+}

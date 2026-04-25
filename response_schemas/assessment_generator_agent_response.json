@@ -1,0 +1,66 @@
+{
+  "agent_name": "Assessment Generator Agent",
+  "agent_id": "69ec7788c0e9cbb13825fc33",
+  "description": "Technical Assessment Creator and Evaluator that generates role-specific technical assessments for candidates and evaluates their responses with detailed scoring and feedback.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "assessment_type": "string",
+    "candidate_name": "string",
+    "role": "string",
+    "questions": [
+      {
+        "question_number": "number",
+        "question": "string",
+        "type": "string",
+        "difficulty": "string",
+        "options": [
+          "string"
+        ],
+        "correct_answer": "string",
+        "candidate_answer": "string",
+        "score": "number",
+        "feedback": "string"
+      }
+    ],
+    "total_score": "number",
+    "pass_status": "string",
+    "overall_feedback": "string",
+    "strengths": [
+      "string"
+    ],
+    "areas_for_improvement": [
+      "string"
+    ]
+  },
+  "example_response": {
+    "assessment_type": "sample string",
+    "candidate_name": "sample string",
+    "role": "sample string",
+    "questions": [
+      {
+        "question_number": 0,
+        "question": "sample string",
+        "type": "sample string",
+        "difficulty": "sample string",
+        "options": [
+          "sample string"
+        ],
+        "correct_answer": "sample string",
+        "candidate_answer": "sample string",
+        "score": 0,
+        "feedback": "sample string"
+      }
+    ],
+    "total_score": 0,
+    "pass_status": "sample string",
+    "overall_feedback": "sample string",
+    "strengths": [
+      "sample string"
+    ],
+    "areas_for_improvement": [
+      "sample string"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "agent_name": "SheetDB Data Fetcher",
+  "agent_id": "69ec6ae2e4dac465692d63d1",
+  "description": "An AI agent that fetches and analyzes data from Google Sheets via the SheetDB API",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "summary": "string",
+    "data": [
+      {}
+    ],
+    "record_count": "number",
+    "status": "string"
+  },
+  "example_response": {
+    "summary": "A brief summary of the fetched data or response to the query",
+    "data": [
+      {}
+    ],
+    "record_count": 0,
+    "status": "Status of the API call - success or error"
+  }
+}

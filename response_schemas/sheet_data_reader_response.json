@@ -1,0 +1,40 @@
+{
+  "agent_name": "Sheet Data Reader",
+  "agent_id": "69ec590a00909ed28e9a6fc5",
+  "description": "Google Sheets data extraction specialist that reads new candidate entries from a configured spreadsheet",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "status": "string",
+    "message": "string",
+    "result": {
+      "candidates": [
+        {
+          "name": "string",
+          "email": "string",
+          "resume_url": "string",
+          "applied_role": "string",
+          "job_description": "string",
+          "row_number": "number"
+        }
+      ]
+    }
+  },
+  "example_response": {
+    "status": "sample string",
+    "message": "sample string",
+    "result": {
+      "candidates": [
+        {
+          "name": "sample string",
+          "email": "sample string",
+          "resume_url": "sample string",
+          "applied_role": "sample string",
+          "job_description": "sample string",
+          "row_number": 0
+        }
+      ]
+    }
+  }
+}

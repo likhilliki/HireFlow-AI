@@ -1,0 +1,80 @@
+{
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "New Candidate Entry (Google Sheet)", "nodeCategory": "input"},
+      {"id": "resume_screening_agent", "type": "Agent", "label": "Resume Screening Agent", "nodeCategory": "agent"},
+      {"id": "ats_score_check", "type": "Conditional", "label": "ATS Score Check (>= 70?)", "nodeCategory": "conditional"},
+      {"id": "rejection_email_agent", "type": "Agent", "label": "Email: Rejection + Suggestions", "nodeCategory": "agent"},
+      {"id": "assessment_generator_agent", "type": "Agent", "label": "Assessment Generator Agent", "nodeCategory": "agent"},
+      {"id": "assessment_invite_email", "type": "Agent", "label": "Email: Assessment Invitation", "nodeCategory": "agent"},
+      {"id": "assessment_result_check", "type": "Conditional", "label": "Assessment Result Check (>= 70?)", "nodeCategory": "conditional"},
+      {"id": "offer_email_agent", "type": "Agent", "label": "Email: Offer Letter", "nodeCategory": "agent"},
+      {"id": "fail_email_agent", "type": "Agent", "label": "Email: Assessment Failure", "nodeCategory": "agent"},
+      {"id": "output_node", "type": "Output", "label": "Dashboard Results", "nodeCategory": "end"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "resume_screening_agent"},
+      {"source": "resume_screening_agent", "target": "ats_score_check"},
+      {"source": "ats_score_check", "target": "rejection_email_agent"},
+      {"source": "ats_score_check", "target": "assessment_generator_agent"},
+      {"source": "rejection_email_agent", "target": "output_node"},
+      {"source": "assessment_generator_agent", "target": "assessment_invite_email"},
+      {"source": "assessment_invite_email", "target": "assessment_result_check"},
+      {"source": "assessment_result_check", "target": "offer_email_agent"},
+      {"source": "assessment_result_check", "target": "fail_email_agent"},
+      {"source": "offer_email_agent", "target": "output_node"},
+      {"source": "fail_email_agent", "target": "output_node"}
+    ]
+  },
+  "agents": [
+    {
+      "node_id": "resume_screening_agent",
+      "agent_id": "69ec77878c651ce3df4cb87f",
+      "name": "Resume Screening Agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3
+    },
+    {
+      "node_id": "rejection_email_agent",
+      "agent_id": "69ec779ec0e9cbb13825fc3c",
+      "name": "Email Communication Agent (Rejection)",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.5
+    },
+    {
+      "node_id": "assessment_generator_agent",
+      "agent_id": "69ec7788c0e9cbb13825fc33",
+      "name": "Assessment Generator Agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.4
+    },
+    {
+      "node_id": "assessment_invite_email",
+      "agent_id": "69ec779ec0e9cbb13825fc3c",
+      "name": "Email Communication Agent (Assessment Invite)",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.5
+    },
+    {
+      "node_id": "offer_email_agent",
+      "agent_id": "69ec779ec0e9cbb13825fc3c",
+      "name": "Email Communication Agent (Offer Letter)",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.5
+    },
+    {
+      "node_id": "fail_email_agent",
+      "agent_id": "69ec779ec0e9cbb13825fc3c",
+      "name": "Email Communication Agent (Assessment Failure)",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.5
+    }
+  ],
+  "google_sheet_url": "https://docs.google.com/spreadsheets/d/17b0eK--mqtqAZ_PZvr3jbKFUdC7PBfz0vTmtllfHFq0/edit?gid=830674144#gid=830674144"
+}

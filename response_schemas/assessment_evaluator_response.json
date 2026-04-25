@@ -1,0 +1,74 @@
+{
+  "agent_name": "Assessment Evaluator",
+  "agent_id": "69ec6dc324850989090a84fe",
+  "description": "Technical assessment evaluator that grades candidate responses objectively and provides detailed feedback",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "assessment_score": "number",
+    "pass_fail": "string",
+    "mcq_results": [
+      {
+        "question": "string",
+        "candidate_answer": "string",
+        "correct_answer": "string",
+        "is_correct": "boolean",
+        "feedback": "string"
+      }
+    ],
+    "coding_results": [
+      {
+        "challenge": "string",
+        "score": "number",
+        "feedback": "string",
+        "code_quality": "string"
+      }
+    ],
+    "case_study_result": {
+      "score": "number",
+      "feedback": "string",
+      "analytical_depth": "string"
+    },
+    "overall_feedback": "string",
+    "strengths": [
+      "string"
+    ],
+    "areas_for_improvement": [
+      "string"
+    ]
+  },
+  "example_response": {
+    "assessment_score": 0,
+    "pass_fail": "sample string",
+    "mcq_results": [
+      {
+        "question": "sample string",
+        "candidate_answer": "sample string",
+        "correct_answer": "sample string",
+        "is_correct": false,
+        "feedback": "sample string"
+      }
+    ],
+    "coding_results": [
+      {
+        "challenge": "sample string",
+        "score": 0,
+        "feedback": "sample string",
+        "code_quality": "sample string"
+      }
+    ],
+    "case_study_result": {
+      "score": 0,
+      "feedback": "sample string",
+      "analytical_depth": "sample string"
+    },
+    "overall_feedback": "sample string",
+    "strengths": [
+      "sample string"
+    ],
+    "areas_for_improvement": [
+      "sample string"
+    ]
+  }
+}

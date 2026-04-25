@@ -1,0 +1,48 @@
+{
+  "agent_name": "Resume ATS Analyzer",
+  "agent_id": "69ec58e2760c686665879a0b",
+  "description": "Expert ATS and resume analysis specialist that scores resumes against job descriptions for compatibility",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "status": "string",
+    "message": "string",
+    "result": {
+      "ats_score": "number",
+      "jd_match_percentage": "number",
+      "recommendation": "string",
+      "matched_skills": [
+        "string"
+      ],
+      "missing_skills": [
+        "string"
+      ],
+      "experience_analysis": "string",
+      "improvement_suggestions": [
+        "string"
+      ],
+      "detailed_summary": "string"
+    }
+  },
+  "example_response": {
+    "status": "sample string",
+    "message": "sample string",
+    "result": {
+      "ats_score": 0,
+      "jd_match_percentage": 0,
+      "recommendation": "sample string",
+      "matched_skills": [
+        "sample string"
+      ],
+      "missing_skills": [
+        "sample string"
+      ],
+      "experience_analysis": "sample string",
+      "improvement_suggestions": [
+        "sample string"
+      ],
+      "detailed_summary": "sample string"
+    }
+  }
+}

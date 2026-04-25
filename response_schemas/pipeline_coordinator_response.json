@@ -1,0 +1,160 @@
+{
+  "agent_name": "Pipeline Coordinator",
+  "agent_id": "69ec526cdcdea9592ddcd8f7",
+  "description": "Orchestrates the entire hiring pipeline - routes candidate data through resume parsing, ATS scoring, decision logic, assessment, evaluation, and offer recommendation.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "candidate_name": "string",
+    "candidate_email": "string",
+    "role_applied": "string",
+    "resume_analysis": {
+      "skills": {
+        "technical": [
+          "string"
+        ],
+        "soft": [
+          "string"
+        ]
+      },
+      "experience_years": "number",
+      "education": "string",
+      "summary": "string"
+    },
+    "ats_result": {
+      "score": "number",
+      "matched_skills": [
+        "string"
+      ],
+      "missing_skills": [
+        "string"
+      ],
+      "reasoning": "string"
+    },
+    "decision": {
+      "status": "string",
+      "reasoning": "string"
+    },
+    "rejection_email": {
+      "subject": "string",
+      "body": "string",
+      "improvement_areas": [
+        "string"
+      ]
+    },
+    "assessment": {
+      "questions": [
+        {
+          "id": "string",
+          "type": "string",
+          "question": "string"
+        }
+      ],
+      "assessment_link": "string"
+    },
+    "assessment_evaluation": {
+      "score": "number",
+      "pass_fail": "string",
+      "strengths": [
+        "string"
+      ],
+      "weaknesses": [
+        "string"
+      ],
+      "reasoning": "string"
+    },
+    "offer_decision": {
+      "combined_score": "number",
+      "recommendation": "string",
+      "strengths": [
+        "string"
+      ],
+      "weaknesses": [
+        "string"
+      ],
+      "reasoning": "string",
+      "suggested_salary_range": "string"
+    },
+    "pipeline_status": "string",
+    "pipeline_stages_completed": [
+      "string"
+    ]
+  },
+  "example_response": {
+    "candidate_name": "sample string",
+    "candidate_email": "sample string",
+    "role_applied": "sample string",
+    "resume_analysis": {
+      "skills": {
+        "technical": [
+          "sample string"
+        ],
+        "soft": [
+          "sample string"
+        ]
+      },
+      "experience_years": 0,
+      "education": "sample string",
+      "summary": "sample string"
+    },
+    "ats_result": {
+      "score": 0,
+      "matched_skills": [
+        "sample string"
+      ],
+      "missing_skills": [
+        "sample string"
+      ],
+      "reasoning": "sample string"
+    },
+    "decision": {
+      "status": "sample string",
+      "reasoning": "sample string"
+    },
+    "rejection_email": {
+      "subject": "sample string",
+      "body": "sample string",
+      "improvement_areas": [
+        "sample string"
+      ]
+    },
+    "assessment": {
+      "questions": [
+        {
+          "id": "sample string",
+          "type": "sample string",
+          "question": "sample string"
+        }
+      ],
+      "assessment_link": "sample string"
+    },
+    "assessment_evaluation": {
+      "score": 0,
+      "pass_fail": "sample string",
+      "strengths": [
+        "sample string"
+      ],
+      "weaknesses": [
+        "sample string"
+      ],
+      "reasoning": "sample string"
+    },
+    "offer_decision": {
+      "combined_score": 0,
+      "recommendation": "sample string",
+      "strengths": [
+        "sample string"
+      ],
+      "weaknesses": [
+        "sample string"
+      ],
+      "reasoning": "sample string",
+      "suggested_salary_range": "sample string"
+    },
+    "pipeline_status": "sample string",
+    "pipeline_stages_completed": [
+      "sample string"
+    ]
+  }
+}

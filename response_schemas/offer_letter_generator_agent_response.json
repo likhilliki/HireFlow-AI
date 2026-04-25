@@ -1,0 +1,40 @@
+{
+  "agent_name": "Offer Letter Generator Agent",
+  "agent_id": "69ec8570cd1275151d9b71b7",
+  "description": "Professional Offer Letter PDF Generator that creates formal offer letter documents for candidates who pass the assessment, including position details, compensation placeholder, and next steps.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "candidate_name": "string",
+    "role": "string",
+    "offer_letter_content": "string",
+    "assessment_score": "number",
+    "assessment_status": "string",
+    "key_strengths": [
+      "string"
+    ],
+    "offer_summary": "string",
+    "generated_at": "string"
+  },
+  "example_response": {
+    "candidate_name": "sample string",
+    "role": "sample string",
+    "offer_letter_content": "sample string",
+    "assessment_score": 0,
+    "assessment_status": "sample string",
+    "key_strengths": [
+      "sample string"
+    ],
+    "offer_summary": "sample string",
+    "generated_at": "sample string"
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}

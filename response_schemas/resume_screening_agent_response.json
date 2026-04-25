@@ -1,0 +1,56 @@
+{
+  "agent_name": "Resume Screening Agent",
+  "agent_id": "69ec77878c651ce3df4cb87f",
+  "description": "Expert AI Resume Analyzer that screens candidate resumes against job descriptions, calculates ATS compatibility scores and JD matching percentages, and provides detailed analysis with pass/fail recommendations.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "candidate_name": "string",
+    "candidate_email": "string",
+    "role_applied": "string",
+    "ats_score": "number",
+    "jd_match_percentage": "number",
+    "status": "string",
+    "matched_skills": [
+      "string"
+    ],
+    "missing_skills": [
+      "string"
+    ],
+    "experience_match": "string",
+    "education_match": "string",
+    "strengths": [
+      "string"
+    ],
+    "improvement_suggestions": [
+      "string"
+    ],
+    "recommendation": "string",
+    "detailed_analysis": "string"
+  },
+  "example_response": {
+    "candidate_name": "sample string",
+    "candidate_email": "sample string",
+    "role_applied": "sample string",
+    "ats_score": 0,
+    "jd_match_percentage": 0,
+    "status": "sample string",
+    "matched_skills": [
+      "sample string"
+    ],
+    "missing_skills": [
+      "sample string"
+    ],
+    "experience_match": "sample string",
+    "education_match": "sample string",
+    "strengths": [
+      "sample string"
+    ],
+    "improvement_suggestions": [
+      "sample string"
+    ],
+    "recommendation": "sample string",
+    "detailed_analysis": "sample string"
+  }
+}

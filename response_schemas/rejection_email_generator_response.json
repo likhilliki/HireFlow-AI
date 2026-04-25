@@ -1,0 +1,28 @@
+{
+  "agent_name": "Rejection Email Generator",
+  "agent_id": "69ec6dc29a28b7f5df57c8bf",
+  "description": "Professional HR communication specialist that generates personalized, empathetic rejection emails with constructive feedback",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "subject": "string",
+    "email_body": "string",
+    "improvement_suggestions": [
+      "string"
+    ],
+    "recommended_resources": [
+      "string"
+    ]
+  },
+  "example_response": {
+    "subject": "sample string",
+    "email_body": "sample string",
+    "improvement_suggestions": [
+      "sample string"
+    ],
+    "recommended_resources": [
+      "sample string"
+    ]
+  }
+}

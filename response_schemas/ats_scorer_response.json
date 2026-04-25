@@ -1,0 +1,58 @@
+{
+  "agent_name": "ATS Scorer",
+  "agent_id": "69ec6dc16ff27f88a5adb90d",
+  "description": "ATS scoring engine that compares candidate profiles against job descriptions and generates compatibility scores",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "ats_score": "number",
+    "recommendation": "string",
+    "matched_skills": [
+      "string"
+    ],
+    "missing_skills": [
+      "string"
+    ],
+    "experience_match": "string",
+    "education_match": "string",
+    "score_breakdown": {
+      "technical_skills": "number",
+      "experience": "number",
+      "education": "number",
+      "projects_certs": "number"
+    },
+    "reasoning": "string",
+    "strengths": [
+      "string"
+    ],
+    "weaknesses": [
+      "string"
+    ]
+  },
+  "example_response": {
+    "ats_score": 0,
+    "recommendation": "sample string",
+    "matched_skills": [
+      "sample string"
+    ],
+    "missing_skills": [
+      "sample string"
+    ],
+    "experience_match": "sample string",
+    "education_match": "sample string",
+    "score_breakdown": {
+      "technical_skills": 0,
+      "experience": 0,
+      "education": 0,
+      "projects_certs": 0
+    },
+    "reasoning": "sample string",
+    "strengths": [
+      "sample string"
+    ],
+    "weaknesses": [
+      "sample string"
+    ]
+  }
+}

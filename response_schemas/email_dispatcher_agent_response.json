@@ -1,0 +1,24 @@
+{
+  "agent_name": "Email Dispatcher Agent",
+  "agent_id": "69ec5279f83595833f6326cc",
+  "description": "Sends appropriate email to candidate - rejection email, assessment link, or final offer letter - via Gmail.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "email_sent": "boolean",
+    "recipient_email": "string",
+    "email_type": "string",
+    "subject": "string",
+    "status": "string",
+    "message": "string"
+  },
+  "example_response": {
+    "email_sent": false,
+    "recipient_email": "sample string",
+    "email_type": "sample string",
+    "subject": "sample string",
+    "status": "sample string",
+    "message": "sample string"
+  }
+}

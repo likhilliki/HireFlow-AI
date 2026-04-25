@@ -1,0 +1,36 @@
+{
+  "agent_name": "Google Sheet Reader Agent",
+  "agent_id": "69ec7e42b434599420a33694",
+  "description": "Reads candidate data from Google Sheets and returns structured rows with all candidate fields",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "candidates": [
+      {
+        "candidate_name": "string",
+        "candidate_email": "string",
+        "resume_link": "string",
+        "role_applied": "string",
+        "job_description": "string",
+        "row_number": "number"
+      }
+    ],
+    "total_rows": "number",
+    "status": "string"
+  },
+  "example_response": {
+    "candidates": [
+      {
+        "candidate_name": "sample string",
+        "candidate_email": "sample string",
+        "resume_link": "sample string",
+        "role_applied": "sample string",
+        "job_description": "sample string",
+        "row_number": 0
+      }
+    ],
+    "total_rows": 0,
+    "status": "sample string"
+  }
+}

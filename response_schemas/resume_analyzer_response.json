@@ -1,0 +1,78 @@
+{
+  "agent_name": "Resume Analyzer",
+  "agent_id": "69ec6dc13f7664b6c5b537ed",
+  "description": "Expert resume parser that extracts structured candidate information from raw resume text",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "candidate_name": "string",
+    "email": "string",
+    "role_applied": "string",
+    "skills": [
+      "string"
+    ],
+    "experience": [
+      {
+        "company": "string",
+        "role": "string",
+        "duration": "string",
+        "highlights": "string"
+      }
+    ],
+    "education": [
+      {
+        "institution": "string",
+        "degree": "string",
+        "field": "string",
+        "year": "string"
+      }
+    ],
+    "projects": [
+      {
+        "name": "string",
+        "description": "string",
+        "technologies": "string"
+      }
+    ],
+    "certifications": [
+      "string"
+    ],
+    "summary": "string"
+  },
+  "example_response": {
+    "candidate_name": "sample string",
+    "email": "sample string",
+    "role_applied": "sample string",
+    "skills": [
+      "sample string"
+    ],
+    "experience": [
+      {
+        "company": "sample string",
+        "role": "sample string",
+        "duration": "sample string",
+        "highlights": "sample string"
+      }
+    ],
+    "education": [
+      {
+        "institution": "sample string",
+        "degree": "sample string",
+        "field": "sample string",
+        "year": "sample string"
+      }
+    ],
+    "projects": [
+      {
+        "name": "sample string",
+        "description": "sample string",
+        "technologies": "sample string"
+      }
+    ],
+    "certifications": [
+      "sample string"
+    ],
+    "summary": "sample string"
+  }
+}

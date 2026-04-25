@@ -1,0 +1,141 @@
+{
+  "agents": {
+    "resume_screening_agent": {
+      "agent_id": "69ec77878c651ce3df4cb87f",
+      "name": "Resume Screening Agent",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": [],
+      "temperature": 0.3,
+      "top_p": 0.9,
+      "agent_type": "json",
+      "capabilities": {
+        "image_output": false,
+        "voice": false,
+        "file_output": false
+      },
+      "response_schema_file": "response_schemas/resume_screening_agent_response.json"
+    },
+    "email_communication_agent": {
+      "agent_id": "69ec779ec0e9cbb13825fc3c",
+      "name": "Email Communication Agent",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": ["gmail:GMAIL_SEND_EMAIL"],
+      "temperature": 0.5,
+      "top_p": 0.9,
+      "agent_type": "json",
+      "capabilities": {
+        "image_output": false,
+        "voice": false,
+        "file_output": false
+      },
+      "response_schema_file": "response_schemas/email_communication_agent_response.json"
+    },
+    "assessment_generator_agent": {
+      "agent_id": "69ec7788c0e9cbb13825fc33",
+      "name": "Assessment Generator Agent",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": [],
+      "temperature": 0.3,
+      "top_p": 0.9,
+      "agent_type": "json",
+      "capabilities": {
+        "image_output": false,
+        "voice": false,
+        "file_output": false
+      },
+      "response_schema_file": "response_schemas/assessment_generator_agent_response.json"
+    },
+    "offer_letter_generator_agent": {
+      "agent_id": "69ec8570cd1275151d9b71b7",
+      "name": "Offer Letter Generator Agent",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": [],
+      "temperature": 0.3,
+      "top_p": 0.9,
+      "agent_type": "json",
+      "capabilities": {
+        "image_output": false,
+        "voice": false,
+        "file_output": true
+      },
+      "response_schema_file": "response_schemas/offer_letter_generator_agent_response.json"
+    },
+    "google_sheet_reader_agent": {
+      "agent_id": "69ec7e42b434599420a33694",
+      "name": "Google Sheet Reader Agent",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": ["googlesheets:GOOGLESHEETS_BATCH_GET"],
+      "temperature": 0.1,
+      "top_p": 0.9,
+      "agent_type": "json",
+      "capabilities": {
+        "image_output": false,
+        "voice": false,
+        "file_output": false
+      },
+      "response_schema_file": "response_schemas/google_sheet_reader_agent_response.json"
+    }
+  },
+  "agent_ids": [
+    "69ec77878c651ce3df4cb87f",
+    "69ec779ec0e9cbb13825fc3c",
+    "69ec7788c0e9cbb13825fc33",
+    "69ec8570cd1275151d9b71b7",
+    "69ec7e42b434599420a33694"
+  ],
+  "primary_agent_id": "69ec77878c651ce3df4cb87f",
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "New Candidate Entry", "nodeCategory": "input"},
+      {"id": "resume_screening_agent", "type": "Agent", "label": "Resume Screening Agent", "nodeCategory": "agent"},
+      {"id": "ats_score_check", "type": "Conditional", "label": "ATS Score Check (>= 70?)", "nodeCategory": "conditional"},
+      {"id": "rejection_email_agent", "type": "Agent", "label": "Email: Rejection + Suggestions", "nodeCategory": "agent"},
+      {"id": "assessment_generator_agent", "type": "Agent", "label": "Assessment Generator Agent", "nodeCategory": "agent"},
+      {"id": "assessment_result_check", "type": "Conditional", "label": "Assessment Result (Pass/Fail)", "nodeCategory": "conditional"},
+      {"id": "offer_letter_generator", "type": "Agent", "label": "Offer Letter PDF Generator", "nodeCategory": "agent"},
+      {"id": "offer_email_agent", "type": "Agent", "label": "Email: Send Offer Letter", "nodeCategory": "agent"},
+      {"id": "fail_email_agent", "type": "Agent", "label": "Email: Assessment Failure", "nodeCategory": "agent"},
+      {"id": "output_node", "type": "Output", "label": "Dashboard Results", "nodeCategory": "end"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "resume_screening_agent"},
+      {"source": "resume_screening_agent", "target": "ats_score_check"},
+      {"source": "ats_score_check", "target": "rejection_email_agent"},
+      {"source": "ats_score_check", "target": "assessment_generator_agent"},
+      {"source": "rejection_email_agent", "target": "output_node"},
+      {"source": "assessment_generator_agent", "target": "assessment_result_check"},
+      {"source": "assessment_result_check", "target": "offer_letter_generator"},
+      {"source": "assessment_result_check", "target": "fail_email_agent"},
+      {"source": "offer_letter_generator", "target": "offer_email_agent"},
+      {"source": "offer_email_agent", "target": "output_node"},
+      {"source": "fail_email_agent", "target": "output_node"}
+    ]
+  },
+  "pipeline": [
+    "input_node -> resume_screening_agent (add candidate, analyze resume)",
+    "resume_screening_agent -> ats_score_check (evaluate ATS score >= 70?)",
+    "ats_score_check -> rejection_email_agent (score < 70: send rejection with suggestions)",
+    "ats_score_check -> assessment_generator_agent (score >= 70: generate real technical assessment)",
+    "assessment_generator_agent -> assessment_result_check (candidate takes assessment, auto-evaluate pass/fail)",
+    "assessment_result_check -> offer_letter_generator (PASS: generate offer letter PDF)",
+    "offer_letter_generator -> offer_email_agent (send offer letter PDF via email)",
+    "assessment_result_check -> fail_email_agent (FAIL: send rejection email with suggestions)",
+    "rejection_email_agent -> output_node",
+    "offer_email_agent -> output_node",
+    "fail_email_agent -> output_node"
+  ],
+  "pipeline_config": {
+    "pass_threshold": 70,
+    "scoring_method": "average_of_ats_and_jd_match"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "agent_name": "Offer Letter Generator",
+  "agent_id": "69ec6dc30d967be04463c3ed",
+  "description": "HR offer letter specialist that generates comprehensive hiring decisions and professional offer letters for selected candidates",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "final_score": "number",
+    "hiring_decision": "string",
+    "decision_reasoning": "string",
+    "confidence_level": "string",
+    "offer_letter": "string",
+    "key_strengths": [
+      "string"
+    ],
+    "concerns": [
+      "string"
+    ],
+    "recommended_salary_range": "string",
+    "recommended_start_date": "string",
+    "hiring_manager_notes": "string"
+  },
+  "example_response": {
+    "final_score": 0,
+    "hiring_decision": "sample string",
+    "decision_reasoning": "sample string",
+    "confidence_level": "sample string",
+    "offer_letter": "sample string",
+    "key_strengths": [
+      "sample string"
+    ],
+    "concerns": [
+      "sample string"
+    ],
+    "recommended_salary_range": "sample string",
+    "recommended_start_date": "sample string",
+    "hiring_manager_notes": "sample string"
+  }
+}

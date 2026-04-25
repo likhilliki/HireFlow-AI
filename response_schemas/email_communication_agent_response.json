@@ -1,0 +1,24 @@
+{
+  "agent_name": "Email Communication Agent",
+  "agent_id": "69ec779ec0e9cbb13825fc3c",
+  "description": "Professional HR Email Communicator that sends recruitment emails including rejection notices with improvement suggestions, assessment invitations, and offer letters to candidates via Gmail.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "email_sent": "boolean",
+    "recipient_email": "string",
+    "recipient_name": "string",
+    "email_type": "string",
+    "subject": "string",
+    "summary": "string"
+  },
+  "example_response": {
+    "email_sent": false,
+    "recipient_email": "sample string",
+    "recipient_name": "sample string",
+    "email_type": "sample string",
+    "subject": "sample string",
+    "summary": "sample string"
+  }
+}
