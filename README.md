@@ -254,27 +254,6 @@ Tools:
 
 ---
 
-# 📂 Project Structure
-
-```bash
-HireFlow-AI/
-│
-├── frontend/
-├── backend/
-├── agents/
-├── rag_pipeline/
-├── embeddings/
-├── database/
-├── vector_db/
-├── cache/
-├── monitoring/
-├── docker/
-├── docs/
-└── README.md
-```
-
----
-
 # 🐳 Docker Setup
 
 ```bash
